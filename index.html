@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="日本剪裁与烫发教材的中文图解馆，查找发型、切换照片角度、对照操作步骤。">
+  <title>发型图解馆</title>
+  <meta name="theme-color" content="#142b24">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="发型图解馆">
+  <link rel="canonical" href="https://lucy-loo.github.io/hairstyle-boards/">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="bob-3d.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="lessons.js"></script>
+  <script defer src="bob-geometry.js"></script>
+  <script defer src="bob-markers.js"></script>
+  <script defer src="bob-3d.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="pwa.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到内容</a>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#explore" aria-label="发型图解馆首页"><span class="brand-mark" aria-hidden="true">✂</span>发型图解馆</a>
+      <nav aria-label="主导航">
+        <a href="#explore" data-nav="explore">图解</a>
+        <a href="#collection" data-nav="collection">分册</a>
+        <a href="#saved" data-nav="saved">收藏</a>
+      </nav>
+      <form id="lookup" role="search" class="lookup">
+        <label class="sr" for="query">搜索全馆</label>
+        <span class="magnifier" aria-hidden="true"></span>
+        <input id="query" type="search" placeholder="搜索发型或技法" maxlength="100" autocomplete="off">
+        <button type="submit" aria-label="搜索">搜索</button>
+      </form>
+    </div>
+  </header>
+  <main id="main" class="shell" tabindex="-1"></main>
+  <footer class="foot"><span>发型图解馆</span><span>原书照片 · 简体中文对照</span></footer>
+  <dialog id="zoom" aria-labelledby="zoom-title">
+    <div class="zoom-bar">
+      <h2 id="zoom-title"></h2>
+      <div class="controls">
+        <button type="button" data-zoom="less" aria-label="缩小">−</button>
+        <button type="button" data-zoom="reset">适应窗口</button>
+        <button type="button" data-zoom="more" aria-label="放大">＋</button>
+        <button type="button" data-zoom="close">关闭</button>
+      </div>
+    </div>
+    <div class="zoom-scroll" tabindex="0"><img id="zoom-image" alt=""></div>
+  </dialog>
+</body>
+</html>
