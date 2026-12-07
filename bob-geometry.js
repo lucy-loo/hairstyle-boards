@@ -89,24 +89,20 @@ window.BobGeometry = (() => {
 
   function standMesh(detail) {
     const m = new Mesh(detail);
-    m.ellipsoid([0,.18,0],[.67,.15,.49],[.23,.33,.30],32,9);
-    m.ellipsoid([0,.43,.01],[.60,.24,.37],skin,32,18);
-    m.ellipsoid([0,.76,.015],[.297,.52,.288],skin,32,24);
-    for(let i=-5;i<=5;i++) {
-      m.tube([[i*.39,.028,-1.72],[i*.39,.028,1.72]],.003,[.17,.32,.29],3);
-      m.tube([[-1.95,.028,i*.34],[1.95,.028,i*.34]],.003,[.17,.32,.29],3);
-    }
+    // Keep only a short, tapered neck under the head. A display bust and
+    // broad pedestal distract from the haircut and make the head look toy-like.
+    m.ellipsoid([0,.79,.015],[.245,.38,.232],skin,32,24);
     return m;
   }
 
   function scalpMesh(detail) {
     const m = new Mesh(detail);
     m.surface(48,32,(u,v)=>scalpPoint(u*TAU,1.655+.875*Math.cos(v*Math.PI),0),skin,p=>sub(p,[0,1.655,.024]));
-    m.ellipsoid([0,1.05,.274],[.352,.266,.299],skin);
+    m.ellipsoid([0,1.08,.275],[.331,.285,.296],skin,36,24);
     m.ellipsoid([0,1.482,.627],[.091,.194,.117],skin);
     m.ellipsoid([0,1.372,.689],[.108,.053,.052],skin);
     for(const x of [-1,1]) {
-      m.ellipsoid([x*.626,1.5,.031],[.097,.175,.117],skin,20,14);
+      m.ellipsoid([x*.654,1.49,.025],[.092,.142,.107],skin,24,18);
       m.ellipsoid([x*.237,1.620,.554],[.125,.039,.021],[.65,.50,.42],20,12);
       m.tube(samples(11,t => [x*(.136+.20*t),1.609+.022*Math.sin(Math.PI*t),.572-.028*t]),.008,[.32,.25,.21],5);
     }
