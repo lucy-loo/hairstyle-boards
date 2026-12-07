@@ -412,9 +412,16 @@ window.BobGeometry = (() => {
       const beat=a<0 ? phase(t,.84,.91) : phase(t,.91,.985);
       return ease((lerp(center,width,beat)-Math.abs(a)+.026)/.05);
     }
+    function releasedLength(a) {
+      // The panel is cut flat while projected behind the head. When it drops,
+      // the center sits closer to the scalp and becomes shorter, while the
+      // outer strands fall farther and remain longer.
+      const centerShortening=.17*(1-ease(Math.abs(a)/width));
+      return rawLength(a)+centerShortening;
+    }
     if(fall>0) m.surface(82,15,(u,v)=>{
       const a=lerp(-width,width,u);
-      const released=lerp(bandHeight(Math.PI+a)+.13*lift-.03,rawLength(a)-.012,fall);
+      const released=lerp(bandHeight(Math.PI+a)+.13*lift-.03,releasedLength(a)-.012,fall);
       const end=lerp(released,lineY,trimmed(a));
       const p=panelPoint(a,v,end,flat,.13*lift);
       return [p[0],p[1],p[2]-.018-.014*v];
