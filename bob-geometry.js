@@ -166,6 +166,21 @@ window.BobGeometry = (() => {
       const shine=.18*Math.exp(-((v-.58)**2)/.036);
       return scale(hair,1+rib+shine);
     },p => [p[0],.50*(p[1]-1.5),p[2]]);
+    // Fine curved highlights follow the hair from the crown to the ends.
+    // They give the otherwise smooth shell a visible strand direction.
+    for(let i=0;i<37;i++) {
+      const u=(i+.5)/37;
+      const a=(u-.5)*TAU;
+      const end=lerp(lowerEdge(a,wet),lerp(bandHeight(a)+parted,lowerEdge(a,wet),isFringe(a)),gathered);
+      const strand=samples(18,v=>{
+        const vv=.15+.83*v;
+        const y=lerp(2.597,end,ease(vv));
+        const p=shell(a+.009*Math.sin(v*2.2+i),y,step>=4);
+        return [p[0]*1.009,p[1],p[2]*1.009];
+      });
+      const tone=i%4===0?[.49,.34,.27]:[.16,.105,.083];
+      m.tube(strand,i%4===0?.0025:.0017,tone,4);
+    }
   }
 
   // The back panel is laid out from the model's left to right as seen from behind.
@@ -293,6 +308,18 @@ window.BobGeometry = (() => {
       const visibility=step===1&&t<.31 ? .39 : visible;
       return scale(mix(hair,olive,selected*visibility*.86),1+strands+.10*v);
     },() => [0,0,-1]);
+    for(let i=0;i<43;i++) {
+      const a=lerp(-width,width,(i+.5)/43);
+      if(step===1&&Math.abs(a)>middle) continue;
+      const length=lerp(rawLength(a),lineY,cut(a));
+      const strand=samples(14,v=>{
+        const vv=.08+.89*v;
+        const y=lerp(bandHeight(Math.PI+a)-.02,length,release);
+        const p=panelPoint(a+.008*Math.sin(v*2+i),vv,y,laid*(step===1?selection(a):1));
+        return [p[0]-.006,p[1],p[2]-.009];
+      });
+      m.tube(strand,i%5===0?.0028:.0018,i%5===0?[.48,.32,.25]:[.145,.091,.07],4);
+    }
     if(step===1&&t>=.31&&t<.65) {
       const move=ease(phase(t,.31,.64));
       const to=panelPoint(0,lerp(.04,.98,move),rawLength(0),0);
