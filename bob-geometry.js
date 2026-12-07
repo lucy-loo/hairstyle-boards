@@ -6,6 +6,7 @@ window.BobGeometry = (() => {
   const hair = [0.25, 0.17, 0.13];
   const skin = [0.84, 0.72, 0.62];
   const olive = [0.29, 0.57, 0.45];
+  const markedHair = [.63, .34, .20];
   const light = [0.76, 0.94, 0.52];
   const gold = [1, 0.75, 0.34];
   const combColor = [.58,.85,.40];
@@ -306,7 +307,7 @@ window.BobGeometry = (() => {
       const selected=selection(a);
       const strands=.135*Math.sin(u*TAU*57)+.055*Math.cos(u*TAU*25);
       const visibility=step===1&&t<.31 ? .39 : visible;
-      return scale(mix(hair,olive,selected*visibility*.86),1+strands+.10*v);
+      return scale(mix(hair,markedHair,selected*visibility*.72),1+strands+.10*v);
     },() => [0,0,-1]);
     for(let i=0;i<43;i++) {
       const a=lerp(-width,width,(i+.5)/43);
@@ -420,7 +421,7 @@ window.BobGeometry = (() => {
       const end=lerp(released,lineY,trimmed(a));
       const p=panelPoint(a,v,end,flat,.13*lift);
       return [p[0],p[1],p[2]-.018-.014*v];
-    },(u,v)=>scale(mix(hair,olive,.78),1+.13*Math.sin(u*TAU*51)+.066*v),()=>[0,0,-1]);
+    },(u,v)=>scale(mix(hair,markedHair,.72),1+.13*Math.sin(u*TAU*51)+.066*v),()=>[0,0,-1]);
     for(const shift of [0,.13*lift]) {
       if(t<.31 || shift===0&&lift===0) continue;
       m.tube(samples(29,u=>{
@@ -481,7 +482,7 @@ window.BobGeometry = (() => {
       const sideDone=ease((sideTrim-u+.032)/.060)*Number(sideTrim>0);
       const loose=.23*(1-rearDone)+(.025+.13*clamp(u)**1.65)*turn*(1-sideDone);
       return position(u,v,lerp(root(u)-.13,lineY-loose,drop));
-    },(u,v)=>scale(olive,1+.12*Math.sin(u*TAU*24)+.12*v),()=>unit([turn+.18,0,-1+.73*turn]));
+    },(u,v)=>scale(markedHair,1+.12*Math.sin(u*TAU*24)+.12*v),()=>unit([turn+.18,0,-1+.73*turn]));
     m.tube(samples(28,u=>{
       const p=position(u,1,lineY);
       return [p[0]+.021*turn,p[1],p[2]-.035*(1-turn)];
@@ -502,7 +503,7 @@ window.BobGeometry = (() => {
       const high=lerp(2.18,1.62,u);
       const p=shell(a,lerp(high,lineY,v),true);
       return [p[0]+.026,p[1],p[2]-.017];
-    },(u,v)=>scale(mix(hair,olive,.63),.95+.13*v+.082*Math.sin(u*TAU*17)),()=>[.66,0,-.52]);
+    },(u,v)=>scale(mix(hair,markedHair,.68),.95+.13*v+.082*Math.sin(u*TAU*17)),()=>[.66,0,-.52]);
   }
 
   function sidePanel(m,t,wet) {
@@ -540,7 +541,7 @@ window.BobGeometry = (() => {
       const y=lerp(high,lerp(high-.23,long,lower),v);
       return inPlane(a,y,v);
     }
-    m.surface(36,14,panel,(u,v)=>scale(mix(olive,hair,tuck*.38),.86+.18*v+.10*Math.sin(u*TAU*25)),()=>[1,0,0]);
+    m.surface(36,14,panel,(u,v)=>scale(mix(markedHair,hair,tuck*.38),.86+.18*v+.10*Math.sin(u*TAU*25)),()=>[1,0,0]);
     m.tube(samples(26,u=>{
       const a=along(u),p=hem(a,wet);
       return add(inPlane(a,p[1],1),[.014,0,0]);
