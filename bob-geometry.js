@@ -154,7 +154,7 @@ window.BobGeometry = (() => {
   }
 
   function crown(m,step,t,wet) {
-    const gathered = step<=3 ? 1 : 0;
+    const gathered = 0;
     const parted = step===3 ? .13*ease(phase(t,.31,.56)) : 0;
     m.surface(88,Math.max(18,34-Math.round(14*gathered)),(u,v) => {
       const a=(u-.5)*TAU;
@@ -168,18 +168,18 @@ window.BobGeometry = (() => {
     },p => [p[0],.50*(p[1]-1.5),p[2]]);
     // Fine curved highlights follow the hair from the crown to the ends.
     // They give the otherwise smooth shell a visible strand direction.
-    for(let i=0;i<37;i++) {
-      const u=(i+.5)/37;
+    for(let i=0;i<19;i++) {
+      const u=(i+.5)/19;
       const a=(u-.5)*TAU;
       const end=lerp(lowerEdge(a,wet),lerp(bandHeight(a)+parted,lowerEdge(a,wet),isFringe(a)),gathered);
       const strand=samples(18,v=>{
         const vv=.15+.83*v;
         const y=lerp(2.597,end,ease(vv));
-        const p=shell(a+.009*Math.sin(v*2.2+i),y,step>=4);
-        return [p[0]*1.009,p[1],p[2]*1.009];
+        const p=shell(a+.018*Math.sin(v*2+i*.7),y,step>=4);
+        return [p[0]*1.007,p[1],p[2]*1.007];
       });
-      const tone=i%4===0?[.49,.34,.27]:[.16,.105,.083];
-      m.tube(strand,i%4===0?.0025:.0017,tone,4);
+      const tone=i%4===0?[.38,.26,.21]:[.19,.125,.10];
+      m.tube(strand,i%4===0?.0021:.0014,tone,4);
     }
   }
 
