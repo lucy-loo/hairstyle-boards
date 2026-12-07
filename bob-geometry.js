@@ -165,7 +165,8 @@ window.BobGeometry = (() => {
     },(u,v) => {
       const rib=.09*Math.sin(u*TAU*67)+.055*Math.sin(u*TAU*39);
       const shine=.18*Math.exp(-((v-.58)**2)/.036);
-      return scale(hair,1+rib+shine);
+      const quietBase=mix(hair,[.72,.60,.49],.58);
+      return scale(quietBase,1+rib*.42+shine*.32);
     },p => [p[0],.50*(p[1]-1.5),p[2]]);
     // Fine curved highlights follow the hair from the crown to the ends.
     // They give the otherwise smooth shell a visible strand direction.
@@ -179,8 +180,8 @@ window.BobGeometry = (() => {
         const p=shell(a+.018*Math.sin(v*2+i*.7),y,step>=4);
         return [p[0]*1.007,p[1],p[2]*1.007];
       });
-      const tone=i%4===0?[.38,.26,.21]:[.19,.125,.10];
-      m.tube(strand,i%4===0?.0021:.0014,tone,4);
+      const tone=i%4===0?[.50,.39,.30]:[.48,.38,.30];
+      m.tube(strand,i%4===0?.0018:.0012,tone,4);
     }
   }
 
